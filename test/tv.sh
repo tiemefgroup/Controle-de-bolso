@@ -10,6 +10,7 @@ adb shell am start -n br.controle.bolso/.MainActivity
 sleep 12
 adb logcat -d -s Controle hid HidCommandDevice | tail -40
 adb exec-out screencap -p > out/tela.png
+echo TELA_INI; base64 -w 180 out/tela.png; echo TELA_FIM
 adb shell dumpsys input | grep -A14 'Controle de bolso' | head -70
 adb forward tcp:8080 tcp:8080
 timeout 12 adb shell getevent -lq > /tmp/ev.txt &

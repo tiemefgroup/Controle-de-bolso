@@ -22,10 +22,8 @@ jobs:
           api-level: 30
           target: android-tv
           arch: x86
+          profile: tv_1080p
           script: bash test/tv.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: teste, path: out/tela.png}
       - name: Publicar
         env: {GH_TOKEN: "${{ github.token }}"}
         run: gh release create "v1.$GITHUB_RUN_NUMBER" out/controle.apk --title "Controle de bolso 1.$GITHUB_RUN_NUMBER" --notes "Instalador para Android TV"

@@ -42,6 +42,16 @@ public class MainActivity extends Activity {
         start();
     }
 
+    /** O próprio controle não pode apertar "Desligar" sem querer nesta tela; só o controle remoto da TV. */
+    @Override public boolean dispatchKeyEvent(KeyEvent e) {
+        InputDevice d = e.getDevice();
+        return d != null && "Controle de bolso".equals(d.getName()) || super.dispatchKeyEvent(e);
+    }
+    @Override public boolean dispatchGenericMotionEvent(MotionEvent e) {
+        InputDevice d = e.getDevice();
+        return d != null && "Controle de bolso".equals(d.getName()) || super.dispatchGenericMotionEvent(e);
+    }
+
     private void start() {
         Intent i = new Intent(this, PadService.class);
         if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
